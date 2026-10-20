@@ -3,16 +3,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-type Language = "pt" | "en" | "es" | "nl";
+type Language = "pt" | "en" | "es" | "nl" | "fr";
 type Period = { start: string; end: string };
 type AvailabilityResponse = { status: string; periods: Period[]; checkedAt: string };
 const bookingUrl = "https://www.booking.com/hotel/br/apartamento-no-coracao-da-amazonia.pt-br.html";
-const locales = { pt: "pt-BR", en: "en-US", es: "es-ES", nl: "nl-NL" } as const;
+const locales = { pt: "pt-BR", en: "en-US", es: "es-ES", nl: "nl-NL", fr: "fr-FR" } as const;
 const copy = {
   pt: { eyebrow: "Planeje sua estadia", title: "Veja as datas bloqueadas.", intro: "Calendário de reservas e bloqueios exportado da Booking.com. As demais datas precisam de confirmação.", blocked: "Indisponível", consult: "Consulte disponibilidade", pending: "Consultando o calendário...", unavailable: "Calendário temporariamente indisponível. Consulte as datas diretamente na Booking.com.", checked: "Última consulta", disclaimer: "A sincronização não é instantânea. Confirme preço e disponibilidade antes de reservar.", booking: "Conferir na Booking.com", previous: "Mês anterior", next: "Próximo mês" },
   en: { eyebrow: "Plan your stay", title: "See blocked dates.", intro: "Bookings and blocked dates exported from Booking.com. All other dates require confirmation.", blocked: "Unavailable", consult: "Check availability", pending: "Checking the calendar...", unavailable: "Calendar temporarily unavailable. Check dates directly on Booking.com.", checked: "Last checked", disclaimer: "Sync is not instant. Confirm price and availability before booking.", booking: "Check on Booking.com", previous: "Previous month", next: "Next month" },
   es: { eyebrow: "Planifica tu estancia", title: "Consulta las fechas bloqueadas.", intro: "Reservas y bloqueos exportados de Booking.com. Las demás fechas requieren confirmación.", blocked: "No disponible", consult: "Consultar disponibilidad", pending: "Consultando el calendario...", unavailable: "Calendario temporalmente no disponible. Consulta las fechas en Booking.com.", checked: "Última consulta", disclaimer: "La sincronización no es instantánea. Confirma precio y disponibilidad antes de reservar.", booking: "Consultar en Booking.com", previous: "Mes anterior", next: "Mes siguiente" },
   nl: { eyebrow: "Plan uw verblijf", title: "Bekijk de geblokkeerde data.", intro: "Reserveringen en geblokkeerde data uit de kalender van Booking.com. De beschikbaarheid van andere data moet worden bevestigd.", blocked: "Niet beschikbaar", consult: "Beschikbaarheid navragen", pending: "Kalender wordt geladen...", unavailable: "De kalender is tijdelijk niet beschikbaar. Bekijk de data rechtstreeks op Booking.com.", checked: "Laatst gecontroleerd", disclaimer: "De synchronisatie verloopt niet onmiddellijk. Controleer prijs en beschikbaarheid voordat u boekt.", booking: "Bekijk op Booking.com", previous: "Vorige maand", next: "Volgende maand" },
+  fr: { eyebrow: "Préparez votre séjour", title: "Consultez les dates bloquées.", intro: "Calendrier des réservations et des dates bloquées exporté de Booking.com. La disponibilité des autres dates doit être confirmée.", blocked: "Indisponible", consult: "Disponibilité à confirmer", pending: "Chargement du calendrier…", unavailable: "Le calendrier est temporairement indisponible. Consultez les dates directement sur Booking.com.", checked: "Dernière vérification", disclaimer: "La synchronisation n’est pas instantanée. Confirmez le tarif et la disponibilité avant de réserver.", booking: "Consulter sur Booking.com", previous: "Mois précédent", next: "Mois suivant" },
 } as const;
 
 function todayInBelem() {

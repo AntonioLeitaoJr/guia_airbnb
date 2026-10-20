@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, CalendarDays, Clock3, MapPin, RefreshCw, Sparkles } from "lucide-react";
 
-type Language = "pt" | "en" | "es" | "nl";
+type Language = "pt" | "en" | "es" | "nl" | "fr";
 type CityEvent = {
   id: string;
   name: string;
@@ -69,15 +69,36 @@ const content = {
     updated: "Agenda bijgewerkt",
     filters: "Evenementenfilters",
   },
+  fr: {
+    eyebrow: "Belém s’anime",
+    title: "Des événements pour découvrir la ville.",
+    intro: "Un agenda qui réunit des événements programmés et des traditions qui reviennent chaque année.",
+    upcoming: "À venir",
+    annual: "Événements annuels",
+    all: "Tous",
+    loading: "Mise à jour de l’agenda de Belém…",
+    empty: "Aucun événement trouvé pour ce filtre.",
+    source: "Source",
+    details: "En savoir plus",
+    updated: "Agenda mis à jour",
+    filters: "Filtres des événements",
+  },
 } as const;
 
-const localeByLanguage = { pt: "pt-BR", en: "en-US", es: "es-ES", nl: "nl-NL" } as const;
+const localeByLanguage = { pt: "pt-BR", en: "en-US", es: "es-ES", nl: "nl-NL", fr: "fr-FR" } as const;
 
 const annualEventsNl = [
   { prefix: "cirio-", name: "Círio de Nazaré", venue: "Nazaré en het historische centrum van Belém", source: "Traditionele evenementenkalender van Belém" },
   { prefix: "carnaval-", name: "Carnaval van Belém", venue: "Op verschillende locaties in de stad", source: "Nationale evenementenkalender" },
   { prefix: "arraial-", name: "Seizoen van de junifeesten", venue: "Belém · exacte data nog te bevestigen", source: "Jaarlijkse culturele agenda" },
   { prefix: "feira-livro-", name: "Pan-Amazonische boekenbeurs", venue: "Belém · datum en locatie nog te bevestigen", source: "Jaarlijkse culturele agenda" },
+];
+
+const annualEventsFr = [
+  { prefix: "cirio-", name: "Círio de Nazaré", venue: "Nazaré et le centre historique de Belém", source: "Calendrier traditionnel de Belém" },
+  { prefix: "carnaval-", name: "Carnaval de Belém", venue: "Programmation dans différents lieux de la ville", source: "Calendrier national" },
+  { prefix: "arraial-", name: "Saison des fêtes de juin", venue: "Belém · dates précises à confirmer", source: "Calendrier culturel annuel" },
+  { prefix: "feira-livro-", name: "Salon panamazonien du livre et des voix plurielles", venue: "Belém · date et lieu à confirmer", source: "Calendrier culturel annuel" },
 ];
 
 export function EventsSection({ language }: { language: Language }) {
@@ -113,7 +134,7 @@ export function EventsSection({ language }: { language: Language }) {
             <h2>{t.title}</h2>
             <p>{t.intro}</p>
           </div>
-          <div className="event-filters" aria-label={language === "nl" ? content.nl.filters : language === "en" ? "Event filters" : language === "es" ? "Filtros de eventos" : "Filtros de eventos"}>
+          <div className="event-filters" aria-label={language === "fr" ? content.fr.filters : language === "nl" ? content.nl.filters : language === "en" ? "Event filters" : language === "es" ? "Filtros de eventos" : "Filtros de eventos"}>
             {(["all", "live", "annual"] as const).map((value) => (
               <button key={value} onClick={() => setFilter(value)} className={filter === value ? "active" : ""} aria-pressed={filter === value}>
                 {value === "all" ? t.all : value === "live" ? t.upcoming : t.annual}
@@ -125,7 +146,8 @@ export function EventsSection({ language }: { language: Language }) {
         {loading ? <div className="events-state"><RefreshCw className="spin" /> {t.loading}</div> : visibleEvents.length === 0 ? <div className="events-state">{t.empty}</div> : (
           <div className="events-grid">
             {visibleEvents.map((event) => {
-              const translation = language === "nl" ? annualEventsNl.find((item) => event.id.startsWith(item.prefix)) : undefined;
+              const translations = language === "fr" ? annualEventsFr : language === "nl" ? annualEventsNl : [];
+              const translation = translations.find((item) => event.id.startsWith(item.prefix));
               return (
               <article className="event-card" key={event.id}>
                 <div className="event-date"><CalendarDays /><strong>{formatter.format(new Date(`${event.date}T12:00:00-03:00`))}</strong></div>

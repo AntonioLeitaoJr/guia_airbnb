@@ -34,7 +34,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { EventsSection } from "./events-section";
 import { PropertyShowcase } from "./property-showcase";
 
-type Language = "pt" | "en" | "es" | "nl";
+type Language = "pt" | "en" | "es" | "nl" | "fr";
 
 const copy = {
   pt: {
@@ -413,6 +413,100 @@ const copy = {
     footer: "Appartement 904 · Torre Evidence",
     host: "Contact met de gastheer",
   },
+  fr: {
+    language: "Langue",
+    nav: ["Accueil", "Guide", "Photos", "Séjour", "Carte", "Agenda", "Avis"],
+    eyebrow: "Votre guide numérique à Belém",
+    photoEyebrow: "Torre Evidence / Belém",
+    title: "Le 904 n’est que le début.",
+    intro: "Découvrez la Torre Evidence.",
+    discovery: "À découvrir pendant votre séjour",
+    highlights: ["Piscine", "Salle de sport 24h/24", "Piste de jogging", "Vue sur la ville"],
+    highlightDetails: ["Profitez de la détente", "À votre rythme", "Sur le toit-terrasse", "Sur le toit-terrasse"],
+    address: "Nazaré · Belém, Pará",
+    wifi: "Wi-Fi",
+    network: "Réseau",
+    wifiPrivate: "Le mot de passe vous est communiqué directement à votre arrivée.",
+    checkin: "Arrivée",
+    checkinValue: "À partir de 14 h",
+    checkout: "Départ",
+    checkoutValue: "Jusqu’à 11 h",
+    emergency: "Besoin d’aide ?",
+    emergencyText: "Contactez directement votre hôte par WhatsApp ou par téléphone.",
+    whatsapp: "Ouvrir WhatsApp",
+    guideEyebrow: "Tout au même endroit",
+    guideTitle: "Guide de l’appartement et de la résidence",
+    guideIntro: "Consultez les horaires, les règles et les conseils pratiques sans avoir à rechercher d’anciens messages.",
+    guide: {
+      lounge: "Loisirs · Étage lounge",
+      loungeAccess: "Espace de loisirs : appuyez sur le bouton L dans l’ascenseur.",
+      loungeItems: [
+        "Piscine, bain à remous et sauna : de 8 h à 18 h. Pour le bain à remous et le sauna, adressez-vous à l’accueil.",
+        "Salle de sport : ouverte 24h/24. Les télécommandes de la climatisation et de la télévision sont disponibles à l’accueil.",
+        "Aire de jeux et terrain de football/basket pour enfants : accessibles 24h/24. Le soir, demandez au gardien d’allumer l’éclairage du terrain.",
+        "La salle de réunion, l’espace barbecue, la salle de réception et l’espace cuisine pour les repas en groupe sont payants et doivent être réservés auprès de l’hôte.",
+      ],
+      parking: "Parking · G1",
+      parkingAccess: "Parking : appuyez sur le bouton G1 dans l’ascenseur.",
+      parkingItems: [
+        "Utilisez la place 63.",
+        "Il n’y a pas de borne de recharge pour les véhicules électriques. L’utilisation des prises du garage est interdite et peut entraîner une amende.",
+      ],
+      rooftop: "Toit-terrasse",
+      rooftopAccess: "Toit-terrasse : appuyez sur le bouton C dans l’ascenseur.",
+      rooftopPhotos: ["Piste de jogging", "Vue sur la ville"],
+      closePhoto: "Fermer la photo",
+      rooftopItems: [
+        "Piste de jogging sur le toit-terrasse : de 6 h à 18 h. Les autres espaces sont accessibles 24h/24.",
+      ],
+      laundry: "Laverie",
+      laundryAccess: "Laverie : appuyez sur le bouton G3 dans l’ascenseur.",
+      laundryItems: [
+        "Laverie au niveau G3 : ouverte 24h/24. Si elle est fermée à clé, demandez la clé à l’accueil.",
+      ],
+      stay: "Pendant votre séjour",
+      stayItems: [
+        "Merci de respecter le calme entre 22 h et 7 h.",
+        "Pour joindre l’accueil, appuyez sur la touche 1 de l’interphone.",
+        "Éteignez la climatisation chaque fois que vous sortez.",
+        "La télévision prend en charge les principales applications de streaming. Netflix et Disney sont offerts ; pour les autres services, utilisez votre propre compte.",
+        "Les visites doivent être signalées à l’avance. Si un visiteur passe la nuit, un supplément doit être réglé au préalable.",
+        "Le ménage pendant le séjour est facultatif et se règle directement auprès de la personne qui l’effectue.",
+      ],
+    },
+    cityEyebrow: "À proximité de tout",
+    cityTitle: "Explorez Belém depuis Nazaré",
+    cityIntro: "L’appartement se trouve dans un quartier central, avec un accès facile aux services, aux restaurants et aux principaux sites de la ville.",
+    openMap: "Ouvrir l’itinéraire dans Google Maps",
+    places: [
+      ["Basílica de Nazaré", "Foi, architecture et cœur du Círio"],
+      ["Museu Emílio Goeldi", "Nature et sciences de l’Amazonie"],
+      ["Estação das Docas", "Gastronomie au bord de la baie du Guajará"],
+      ["Ver-o-Peso", "Saveurs, couleurs et culture du Pará"],
+    ],
+    surveyEyebrow: "Votre expérience compte",
+    surveyTitle: "Racontez-nous votre séjour",
+    surveyIntro: "Cela prend moins de deux minutes et nous aide à améliorer les prochains séjours.",
+    enjoyed: "Avez-vous apprécié votre séjour ?",
+    recommend: "Recommanderiez-vous l’appartement ?",
+    yes: "Oui",
+    no: "Non",
+    booking: "Comment avez-vous réservé ?",
+    choose: "Choisissez une option",
+    channels: ["Airbnb", "Booking", "Directement auprès de l’hôte", "Autre"],
+    highlight: "Qu’avez-vous le plus apprécié ?",
+    improvement: "Que pouvons-nous améliorer ?",
+    name: "Votre nom ou profil",
+    message: "Message complémentaire (facultatif)",
+    submit: "Envoyer mon avis",
+    submitting: "Envoi en cours…",
+    success: "Merci ! Votre avis a bien été enregistré.",
+    error: "L’envoi n’a pas abouti. Vos réponses sont conservées dans le formulaire ; veuillez réessayer.",
+    required: "Veuillez remplir les champs obligatoires.",
+    privacy: "Vos réponses serviront uniquement à améliorer les séjours.",
+    footer: "Appartement 904 · Torre Evidence",
+    host: "Contacter l’hôte",
+  },
 } as const;
 
 const sectionIds = ["inicio", "guia", "fotos", "estadia", "mapa", "eventos", "avaliacao"];
@@ -439,23 +533,23 @@ export function GuestGuide() {
 
   useEffect(() => {
     const requested = new URL(window.location.href).searchParams.get("lang");
-    if (requested === "pt" || requested === "en" || requested === "es" || requested === "nl") {
+    if (requested === "pt" || requested === "en" || requested === "es" || requested === "nl" || requested === "fr") {
       try { window.localStorage.setItem("te904-language", requested); } catch { /* Language selection also works without browser storage. */ }
       setLanguage(requested);
       return;
     }
     let saved: string | null = null;
     try { saved = window.localStorage.getItem("te904-language"); } catch { /* Use the browser language when storage is unavailable. */ }
-    if (saved === "pt" || saved === "en" || saved === "es" || saved === "nl") {
+    if (saved === "pt" || saved === "en" || saved === "es" || saved === "nl" || saved === "fr") {
       setLanguage(saved);
       return;
     }
     const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
-    const matched = preferred.map((locale) => locale.toLowerCase().split("-")[0]).find((locale) => locale === "pt" || locale === "en" || locale === "es" || locale === "nl");
+    const matched = preferred.map((locale) => locale.toLowerCase().split("-")[0]).find((locale) => locale === "pt" || locale === "en" || locale === "es" || locale === "nl" || locale === "fr");
     if (matched) setLanguage(matched as Language);
   }, []);
 
-  useEffect(() => { document.documentElement.lang = language === "pt" ? "pt-BR" : language === "en" ? "en" : language === "es" ? "es" : "nl"; }, [language]);
+  useEffect(() => { document.documentElement.lang = language === "pt" ? "pt-BR" : language; }, [language]);
 
   function chooseLanguage(value: Language) {
     try { window.localStorage.setItem("te904-language", value); } catch { /* Keep the selection for this visit. */ }
@@ -530,9 +624,9 @@ export function GuestGuide() {
       <header className="topbar">
         <a className="brand" href="#inicio" aria-label="Torre Evidence 904">
           <img className="brand-logo" src="/te904-logo.jpeg" alt="Símbolo TE 904 da Torre Evidence" />
-          <span><strong>TORRE EVIDENCE</strong><small>{language === "nl" ? "APPARTEMENT 904" : "APARTAMENTO 904"}</small></span>
+          <span><strong>TORRE EVIDENCE</strong><small>{language === "nl" || language === "fr" ? "APPARTEMENT 904" : "APARTAMENTO 904"}</small></span>
         </a>
-        <nav className="desktop-nav" aria-label={language === "nl" ? "Hoofdnavigatie" : language === "en" ? "Main navigation" : language === "es" ? "Navegación principal" : "Navegação principal"}>
+        <nav className="desktop-nav" aria-label={language === "fr" ? "Navigation principale" : language === "nl" ? "Hoofdnavigatie" : language === "en" ? "Main navigation" : language === "es" ? "Navegación principal" : "Navegação principal"}>
           {t.nav.map((label, index) => <a key={label} href={`#${sectionIds[index]}`}>{label}</a>)}
         </nav>
         <label className="language-control">
@@ -543,13 +637,14 @@ export function GuestGuide() {
             <option value="en">EN</option>
             <option value="es">ES</option>
             <option value="nl">NL</option>
+            <option value="fr">FR</option>
           </select>
         </label>
       </header>
 
       <section className="hero-discovery" id="inicio">
         <div className="hero-photo">
-          <img src="/apartamento/piscina-fachadas-claras.jpg" alt={language === "pt" ? "Piscina da Torre Evidence em Belém" : language === "en" ? "Torre Evidence pool in Belém" : language === "es" ? "Piscina de Torre Evidence en Belém" : "Zwembad van Torre Evidence in Belém"} />
+          <img src="/apartamento/piscina-fachadas-claras.jpg" alt={language === "fr" ? "Piscine de la Torre Evidence à Belém" : language === "pt" ? "Piscina da Torre Evidence em Belém" : language === "en" ? "Torre Evidence pool in Belém" : language === "es" ? "Piscina de Torre Evidence en Belém" : "Zwembad van Torre Evidence in Belém"} />
           <div className="hero-photo-shade" />
           <span className="hero-photo-eyebrow">{t.photoEyebrow}</span>
           <div className="hero-photo-heading"><h1>{t.title}</h1><p>{t.intro}</p></div>
@@ -568,7 +663,7 @@ export function GuestGuide() {
         </div>
       </section>
 
-      <section className="quick-grid" aria-label={language === "nl" ? "Praktische informatie" : language === "en" ? "Quick information" : language === "es" ? "Información rápida" : "Informações rápidas"}>
+      <section className="quick-grid" aria-label={language === "fr" ? "Informations pratiques" : language === "nl" ? "Praktische informatie" : language === "en" ? "Quick information" : language === "es" ? "Información rápida" : "Informações rápidas"}>
         <article className="quick-card wifi-card">
           <div className="quick-icon"><Wifi /></div>
           <div className="quick-copy">
@@ -608,7 +703,7 @@ export function GuestGuide() {
                   <ul>{items.map((item) => <li key={item}><Check /> <span>{item}</span></li>)}</ul>
                   {value === "rooftop" && <div className="rooftop-photos">
                     {["cobertura-pista.jpg", "cobertura-vista.jpg"].map((photo, index) => <figure key={photo}>
-                      <button type="button" onClick={() => setSelectedRooftopPhoto(index)} aria-label={`${t.guide.rooftopPhotos[index]} — ${language === "pt" ? "ampliar foto" : language === "en" ? "enlarge photo" : language === "es" ? "ampliar foto" : "foto vergroten"}`}>
+                      <button type="button" onClick={() => setSelectedRooftopPhoto(index)} aria-label={`${t.guide.rooftopPhotos[index]} — ${language === "fr" ? "agrandir la photo" : language === "pt" ? "ampliar foto" : language === "en" ? "enlarge photo" : language === "es" ? "ampliar foto" : "foto vergroten"}`}>
                         <img src={`/apartamento/${photo}`} alt="" loading="lazy" />
                         <span>{t.guide.rooftopPhotos[index]}</span>
                       </button>
@@ -635,7 +730,7 @@ export function GuestGuide() {
         <div className="city-inner">
           <SectionHeading eyebrow={t.cityEyebrow} title={t.cityTitle} intro={t.cityIntro} />
           <div className="map-shell">
-            <iframe title={language === "nl" ? "Kaart met bezienswaardigheden bij Torre Evidence" : language === "en" ? "Map of places near Torre Evidence" : language === "es" ? "Mapa de lugares cerca de Torre Evidence" : "Mapa de pontos de interesse próximos à Torre Evidence"} src="https://www.google.com/maps/d/u/0/embed?mid=1ZvQHCJBfEfJSD6iFA0f8zVFVM5aZ5_k&ehbc=2E312F" loading="lazy" />
+            <iframe title={language === "fr" ? "Carte des lieux à découvrir près de la Torre Evidence" : language === "nl" ? "Kaart met bezienswaardigheden bij Torre Evidence" : language === "en" ? "Map of places near Torre Evidence" : language === "es" ? "Mapa de lugares cerca de Torre Evidence" : "Mapa de pontos de interesse próximos à Torre Evidence"} src="https://www.google.com/maps/d/u/0/embed?mid=1ZvQHCJBfEfJSD6iFA0f8zVFVM5aZ5_k&ehbc=2E312F" loading="lazy" />
             <a className="map-link" href="https://www.google.com/maps/search/?api=1&query=Av.+Alcindo+Cacela,+2304,+Belém,+PA" target="_blank" rel="noreferrer"><MapPinned /> {t.openMap}<ArrowUpRight /></a>
           </div>
           <div className="places-grid">
@@ -692,12 +787,12 @@ export function GuestGuide() {
           <a href="https://api.whatsapp.com/send?phone=5591988241288"><MessageCircle /> {t.host}</a>
           <a className="developer-credit" href="https://leitaolabs.com.br" target="_blank" rel="noreferrer">
             <img src="/leitao-labs-logo.jpeg" alt="Leitão Labs" />
-            <span>{language === "nl" ? "Ontwikkeld door" : language === "en" ? "Developed by" : language === "es" ? "Desarrollado por" : "Desenvolvido pela"} <strong>Leitão Labs</strong></span>
+            <span>{language === "fr" ? "Développé par" : language === "nl" ? "Ontwikkeld door" : language === "en" ? "Developed by" : language === "es" ? "Desarrollado por" : "Desenvolvido pela"} <strong>Leitão Labs</strong></span>
           </a>
         </div>
       </footer>
 
-      <nav className="mobile-nav" aria-label={language === "nl" ? "Mobiele navigatie" : language === "en" ? "Mobile navigation" : language === "es" ? "Navegación móvil" : "Navegação móvel"}>
+      <nav className="mobile-nav" aria-label={language === "fr" ? "Navigation mobile" : language === "nl" ? "Mobiele navigatie" : language === "en" ? "Mobile navigation" : language === "es" ? "Navegación móvil" : "Navegação móvel"}>
         {mobileNavItems.map(({ icon: Icon, index }) => <a href={`#${sectionIds[index]}`} key={sectionIds[index]}><Icon /><span>{t.nav[index]}</span></a>)}
       </nav>
     </main>

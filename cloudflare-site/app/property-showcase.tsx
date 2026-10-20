@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { AvailabilityCalendar } from "./availability-calendar";
 
-type Language = "pt" | "en" | "es" | "nl";
+type Language = "pt" | "en" | "es" | "nl" | "fr";
 
 const bookingUrl = "https://www.booking.com/hotel/br/apartamento-no-coracao-da-amazonia.pt-br.html";
 
@@ -102,6 +102,27 @@ const content = {
     privacy: "Beoordelingen zijn samengevat zonder namen of persoonsgegevens van gasten.",
     booking: "Bekijk beschikbaarheid op Booking.com",
   },
+  fr: {
+    eyebrow: "Découvrez chaque détail",
+    title: "Le confort de chez vous, avec tous les équipements.",
+    intro: "Un studio moderne de 47 m² au cœur de Nazaré, idéal pour se reposer, travailler et découvrir Belém en toute simplicité.",
+    galleryLabel: "Galerie de l’appartement et de la résidence",
+    facilitiesTitle: "Équipements de l’appartement et de la résidence",
+    facilities: ["Piscine", "Salle de sport 24h/24", "Parking", "Bain à remous", "Laverie", "Cuisine équipée", "Climatisation", "Accueil 24h/24"],
+    reviewsEyebrow: "L’expérience de nos voyageurs",
+    reviewsTitle: "Ce que les voyageurs apprécient le plus",
+    reviewThemes: [
+      ["Propreté impeccable", "Les avis soulignent régulièrement la propreté et le soin apporté à l’appartement."],
+      ["Excellent emplacement", "Un accès facile à la basilique, au Museu Goeldi et aux services de Nazaré."],
+      ["Un vrai confort", "Un espace spacieux, fonctionnel et bien équipé, fidèle aux photos."],
+      ["Un hôte attentionné", "Des indications claires et un accompagnement attentif tout au long du séjour."],
+    ],
+    score: "9,7",
+    scoreLabel: "Exceptionnel",
+    scoreMeta: "30 avis sur Booking.com · vérifié le 28 septembre 2026",
+    privacy: "Les avis sont résumés par thèmes, sans noms ni données personnelles des voyageurs.",
+    booking: "Voir les disponibilités sur Booking.com",
+  },
 } as const;
 
 const photos = [
@@ -122,6 +143,15 @@ const dutchPhotoDescriptions = [
   "Smart-tv en zithoek",
 ] as const;
 
+const frenchPhotoDescriptions = [
+  "Pièce à vivre lumineuse de l’appartement 904",
+  "Piscine de la Torre Evidence",
+  "Lit double et espace de travail",
+  "Studio avec cuisine ouverte sur le séjour",
+  "Chambre prête pour votre arrivée",
+  "Télévision connectée et coin salon",
+] as const;
+
 const facilityIcons = [Waves, Dumbbell, CarFront, Sparkles, WashingMachine, ChefHat, AirVent, ShieldCheck];
 
 export function PropertyShowcase({ language }: { language: Language }) {
@@ -137,7 +167,7 @@ export function PropertyShowcase({ language }: { language: Language }) {
         </div>
 
         <div className="photo-gallery" id="fotos" aria-label={t.galleryLabel}>
-          {photos.map(([src, alt], index) => <img key={src} src={src} alt={language === "nl" ? dutchPhotoDescriptions[index] : alt} loading={index === 0 ? "eager" : "lazy"} />)}
+          {photos.map(([src, alt], index) => <img key={src} src={src} alt={language === "fr" ? frenchPhotoDescriptions[index] : language === "nl" ? dutchPhotoDescriptions[index] : alt} loading={index === 0 ? "eager" : "lazy"} />)}
         </div>
 
         <div className="reviews-layout" id="estadia">
