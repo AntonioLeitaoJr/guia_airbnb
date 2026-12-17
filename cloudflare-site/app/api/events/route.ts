@@ -1,13 +1,5 @@
-type EventItem = {
-  id: string;
-  name: string;
-  date: string;
-  endDate?: string;
-  venue: string;
-  url?: string;
-  kind: "live" | "annual";
-  source: string;
-};
+import { localToday, mergeEvents, isRegionalCity, type EventItem } from "../../../lib/events-core";
+import curated from "../../../data/events-curated.json";
 
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 
@@ -70,23 +62,26 @@ async function ticketmasterEvents(): Promise<TicketmasterResult> {
   const commonParams = {
     apikey: apiKey,
     countryCode: "BR",
-    startDateTime: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
+    startDateTime: `${localToday(now)}T03:00:00Z`,
     endDateTime: oneYearFromNow.toISOString().replace(/\.\d{3}Z$/, "Z"),
     locale: "*",
-    size: "20",
+    size: "100",
     sort: "date,asc",
   };
 
   const searches = [
-    { ...commonParams, latlong: "-1.4558,-48.4902", radius: "150", unit: "km" },
+    { ...commonParams, latlong: "-1.4558,-48.4902", radius: "100", unit: "km" },
     { ...commonParams, city: "Belém" },
   ];
 
   let sawSuccessfulResponse = false;
+  const collected: EventItem[] = [];
   for (const search of searches) {
     const params = new URLSearchParams(search);
     const response = await fetch(`https://app.ticketmaster.com/discovery/v2/events.json?${params}`, {
       headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(6000),
+      redirect: "error",
     });
     if (response.status === 401 || response.status === 403) {
       return { events: [], status: "unauthorized" };
@@ -96,21 +91,25 @@ async function ticketmasterEvents(): Promise<TicketmasterResult> {
     const payload = await response.json() as { _embedded?: { events?: Array<Record<string, any>> } };
     const events = (payload._embedded?.events ?? []).flatMap((event) => {
     const date = event.dates?.start?.localDate;
-    if (!date || !event.name || !event.id) return [];
+    const city = event._embedded?.venues?.[0]?.city?.name;
+    const state = event._embedded?.venues?.[0]?.state?.stateCode;
+    const status = event.dates?.status?.code;
+    if (!date || !event.name || !event.id || typeof city !== "string" || !isRegionalCity(city) || (state && state !== "PA") || ["cancelled", "canceled", "postponed", "rescheduled"].includes(status)) return [];
     return [{
       id: `tm-${event.id}`,
       name: String(event.name),
       date: String(date),
-      venue: String(event._embedded?.venues?.[0]?.name ?? "Belém"),
+      venue: String(event._embedded?.venues?.[0]?.name ?? city),
+      city,
       url: typeof event.url === "string" ? event.url : undefined,
       kind: "live" as const,
       source: "Ticketmaster",
     }];
     });
-    if (events.length > 0) return { events, status: "ok" };
+    collected.push(...events);
   }
 
-  return { events: [], status: sawSuccessfulResponse ? "empty" : "unavailable" };
+  return { events: collected, status: collected.length ? "ok" : sawSuccessfulResponse ? "empty" : "unavailable" };
 }
 
 export async function GET() {
@@ -121,9 +120,9 @@ export async function GET() {
   } catch (error) {
     console.error("events_source_unavailable", error);
   }
-  const events = [...ticketmaster.events, ...nextAnnualEvents(now)].sort((a, b) => a.date.localeCompare(b.date));
+  const events = mergeEvents([curated.map(item => ({ ...item, kind: "live" as const })), ticketmaster.events, nextAnnualEvents(new Date(`${localToday(now)}T00:00:00Z`))], localToday(now));
   return Response.json(
-    { events, updatedAt: now.toISOString(), sources: { ticketmaster: ticketmaster.status } },
-    { headers: { "cache-control": "no-store" } },
+    { events, updatedAt: now.toISOString(), sources: { ticketmaster: ticketmaster.status, local: "curated" } },
+    { headers: { "cache-control": ticketmaster.status === "ok" || ticketmaster.status === "empty" ? "public, max-age=300, s-maxage=3600" : "no-store" } },
   );
 }
