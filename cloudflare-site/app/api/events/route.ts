@@ -1,4 +1,5 @@
 import { localToday, mergeEvents, isRegionalCity, type EventItem } from "../../../lib/events-core";
+import { collectMapaEvents } from "../../../lib/events-mapa";
 import curated from "../../../data/events-curated.json";
 
 const iso = (date: Date) => date.toISOString().slice(0, 10);
@@ -77,6 +78,7 @@ async function ticketmasterEvents(): Promise<TicketmasterResult> {
   let sawSuccessfulResponse = false;
   const collected: EventItem[] = [];
   for (const search of searches) {
+    try {
     const params = new URLSearchParams(search);
     const response = await fetch(`https://app.ticketmaster.com/discovery/v2/events.json?${params}`, {
       headers: { accept: "application/json" },
@@ -84,7 +86,7 @@ async function ticketmasterEvents(): Promise<TicketmasterResult> {
       redirect: "error",
     });
     if (response.status === 401 || response.status === 403) {
-      return { events: [], status: "unauthorized" };
+      return { events: collected, status: "unauthorized" };
     }
     if (!response.ok) continue;
     sawSuccessfulResponse = true;
@@ -107,6 +109,10 @@ async function ticketmasterEvents(): Promise<TicketmasterResult> {
     }];
     });
     collected.push(...events);
+    } catch {
+      // Do not log request URLs; the API key is a query parameter.
+      console.warn("ticketmaster_search_failed");
+    }
   }
 
   return { events: collected, status: collected.length ? "ok" : sawSuccessfulResponse ? "empty" : "unavailable" };
@@ -117,12 +123,19 @@ export async function GET() {
   let ticketmaster: TicketmasterResult = { events: [], status: "unavailable" };
   try {
     ticketmaster = await ticketmasterEvents();
-  } catch (error) {
-    console.error("events_source_unavailable", error);
+  } catch {
+    console.error("events_source_unavailable");
   }
-  const events = mergeEvents([curated.map(item => ({ ...item, kind: "live" as const })), ticketmaster.events, nextAnnualEvents(new Date(`${localToday(now)}T00:00:00Z`))], localToday(now));
+  const today = localToday(now);
+  let mapa: EventItem[] = [];
+  let mapaStatus = "disabled";
+  if (process.env.EVENTS_MAPA_ENABLED === "true") {
+    try { mapa = await collectMapaEvents(today); mapaStatus = mapa.length ? "ok" : "empty"; }
+    catch { mapaStatus = "unavailable"; }
+  }
+  const events = mergeEvents([curated.map(item => ({ ...item, kind: "live" as const })), ticketmaster.events, mapa, nextAnnualEvents(new Date(`${localToday(now)}T00:00:00Z`))], localToday(now));
   return Response.json(
-    { events, updatedAt: now.toISOString(), sources: { ticketmaster: ticketmaster.status, local: "curated" } },
+    { events, updatedAt: now.toISOString(), sources: { ticketmaster: ticketmaster.status, local: "curated", mapa: mapaStatus } },
     { headers: { "cache-control": ticketmaster.status === "ok" || ticketmaster.status === "empty" ? "public, max-age=300, s-maxage=3600" : "no-store" } },
   );
 }
