@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { localToday, mergeEvents, safeUrl, validDate } from "../lib/events-core.ts";
+import { localToday, mergeEvents, safeUrl, validDate, isRegionalCity } from "../lib/events-core.ts";
 import { parseMapaEvents } from "../lib/events-mapa.ts";
 import type { EventItem } from "../lib/events-core.ts";
 
@@ -26,7 +26,15 @@ test("normalization deduplicates exact factual matches but keeps separate venues
 test("experimental Mapa adapter rejects incomplete, non-music and recurring entries", () => {
   const fixture = { id: 1, name: "Festival", terms: { linguagem: ["Música"] }, occurrences: [{ id: 3, space: { name: "Hangar", En_Municipio: "Belém" }, rule: { startsOn: "2027-01-09", frequency: "once" } }] };
   assert.equal(parseMapaEvents([fixture], today).length, 1);
+  assert.equal(parseMapaEvents([{...fixture,terms:{linguagem:["Música Popular"]}}],today).length,1);
   assert.deepEqual(parseMapaEvents([{...fixture,terms:{linguagem:["Cinema"]}}], today), []);
   assert.deepEqual(parseMapaEvents([{...fixture,occurrences:[{...fixture.occurrences[0],rule:{startsOn:"2027-01-09",frequency:"weekly"}}]}], today), []);
   assert.throws(() => parseMapaEvents({error:"bad"}, today));
+});
+
+
+test("regional coverage includes the expanded area without accepting unrelated Pará cities", () => {
+  for (const city of ["Castanhal", "Outeiro", "Ananindeua", "Ilha do Combu", "Santa Izabel do Pará", "Santo Antônio do Tauá", "Vigia de Nazaré"]) assert.equal(isRegionalCity(city),true);
+  assert.equal(isRegionalCity("Abaetetuba"),false);
+  assert.equal(isRegionalCity("Santarém"),false);
 });

@@ -13,7 +13,7 @@ export type EventItem = {
 
 export const normalized = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-const municipalities = new Set(["belem", "ananindeua", "marituba", "benevides", "santa barbara do para", "santa izabel do para", "santa isabel do para", "castanhal", "barcarena", "icoaraci", "mosqueiro", "outeiro", "cotijuba"]);
+const municipalities = new Set(["belem", "ananindeua", "marituba", "benevides", "santa barbara do para", "santa izabel do para", "santa isabel do para", "castanhal", "barcarena", "icoaraci", "mosqueiro", "outeiro", "cotijuba", "combu", "ilha do combu", "santo antonio do taua", "vigia", "vigia de nazare"]);
 
 export function isRegionalCity(city: string): boolean {
   return municipalities.has(normalized(city));
@@ -61,3 +61,4 @@ export function mergeEvents(groups: readonly (readonly EventItem[])[], today: st
   }
   return result.sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name, "pt-BR"));
 }
+

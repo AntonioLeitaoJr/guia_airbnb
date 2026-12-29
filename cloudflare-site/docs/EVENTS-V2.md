@@ -32,3 +32,7 @@ Os testes usam dados sintéticos, não consultam APIs. Homologar interface nos c
 3. Criar coletor agendado (preferência: Cloudflare Cron/KV, após verificar configuração e limites gratuitos). Armazenar snapshots por fonte, atualização real por fonte, TTL razoável, limite de tamanho e política de falha que não confunda indisponibilidade com resposta vazia. Invalidar cancelamentos e expirar registros não reconfirmados.
 4. Validar em ambiente isolado; somente então habilitar fontes e publicar. Meta de custo adicional zero; sem assinaturas, sem tokens de IA.
 5. Manter curadoria apenas como contingência, não como solução definitiva.
+
+## Continuidade
+A validação de APIs públicas, novas tratativas e adaptadores experimentais de 28/12/2026 estão em [EVENTS-V2-SOURCES.md](EVENTS-V2-SOURCES.md). Esta página preserva o registro histórico da fase 1.
+

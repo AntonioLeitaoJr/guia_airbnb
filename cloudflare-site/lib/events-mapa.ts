@@ -16,7 +16,7 @@ export function parseMapaEvents(payload: unknown, today: string): EventItem[] {
     // Only publish explicitly music-classified entries, not arbitrary events.
     const terms = record(event.terms);
     const languages = Array.isArray(terms.linguagem) ? terms.linguagem : [];
-    if (!languages.some(v => normalized(typeof v === "string" ? v : str(record(v).name)) === "musica")) continue;
+    if (!languages.some(v => ["musica", "musica popular"].includes(normalized(typeof v === "string" ? v : str(record(v).name))))) continue;
     for (const occurrence of event.occurrences) {
       const entry = record(occurrence);
       const space = record(entry.space);
@@ -50,3 +50,4 @@ export async function collectMapaEvents(today: string, fetcher: typeof fetch = f
   }
   return output;
 }
+
