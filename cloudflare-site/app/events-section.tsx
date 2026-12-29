@@ -13,6 +13,8 @@ type CityEvent = {
   url?: string;
   kind: "live" | "annual";
   source: string;
+  city?: string;
+  verifiedOn?: string;
 };
 
 const content = {
@@ -85,6 +87,9 @@ const content = {
   },
 } as const;
 
+const verificationLabels = { pt: "Consultado em", en: "Checked on", es: "Consultado el", nl: "Gecontroleerd op", fr: "Vérifié le" };
+const reminder = { pt: "Datas e locais sujeitos a alterações. Confirme no site do organizador.", en: "Dates and venues may change. Check the organizer’s website.", es: "Fechas y lugares sujetos a cambios. Consulte al organizador.", nl: "Data en locaties kunnen wijzigen. Controleer de website van de organisator.", fr: "Dates et lieux susceptibles de changer. Consultez le site de l’organisateur." };
+
 const localeByLanguage = { pt: "pt-BR", en: "en-US", es: "es-ES", nl: "nl-NL", fr: "fr-FR" } as const;
 
 const annualEventsNl = [
@@ -153,14 +158,15 @@ export function EventsSection({ language }: { language: Language }) {
                 <div className="event-date"><CalendarDays /><strong>{formatter.format(new Date(`${event.date}T12:00:00-03:00`))}</strong></div>
                 <span className={`event-kind ${event.kind}`}><Sparkles /> {event.kind === "live" ? t.upcoming : t.annual}</span>
                 <h3>{translation?.name ?? event.name}</h3>
-                <p><MapPin /> {translation?.venue ?? event.venue}</p>
+                <p><MapPin /> {translation?.venue ?? event.venue}{event.city ? ` · ${event.city}` : ""}</p>
+                {event.verifiedOn && <small>{verificationLabels[language]}: {formatter.format(new Date(`${event.verifiedOn}T12:00:00-03:00`))}</small>}
                 <div className="event-footer"><small>{t.source}: {translation?.source ?? event.source}</small>{event.url && <a href={event.url} target="_blank" rel="noreferrer">{t.details}<ArrowUpRight /></a>}</div>
               </article>
               );
             })}
           </div>
         )}
-        {updatedAt && <p className="events-updated"><Clock3 /> {t.updated}: {formatter.format(new Date(updatedAt))}</p>}
+        {updatedAt && <p className="events-updated"><Clock3 /> {reminder[language]}</p>}
       </div>
     </section>
   );
